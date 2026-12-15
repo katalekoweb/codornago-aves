@@ -19,6 +19,8 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Khwr\FilamentQt5Theme\FilamentQt5ThemePlugin;
+use Filament\Navigation\NavigationGroup;
+use Filament\Support\Icons\Heroicon;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -84,6 +86,17 @@ class AdminPanelProvider extends PanelProvider
                     'buttonBackgroundHover' => 'linear-gradient(to bottom, #F8F9FB 0%, #E2E4E8 100%)',
                     'buttonBackgroundPressed' => 'linear-gradient(to bottom, #CBCDD2 0%, #D8DADD 100%)',
                     'buttonBorder' => '#ABADB0',
-                ]));
+                ]))
+            ->navigationGroups([
+                NavigationGroup::make('Aves e Lotes'),
+
+                NavigationGroup::make('Ração e Alimentação'),
+
+                NavigationGroup::make('Agenda e Saúde'),
+
+                NavigationGroup::make('Produção e Vendas'),
+
+                NavigationGroup::make('Administração'),
+            ]);
     }
 }
