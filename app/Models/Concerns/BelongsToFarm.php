@@ -18,22 +18,40 @@ trait BelongsToFarm
 
             $user = auth()->user();
 
-            // Admin global vê todas as granjas
             if (method_exists($user, 'hasRole') && $user->hasRole('admin')) {
+                $activeFarmId = session('active_farm_id');
+
+                if ($activeFarmId) {
+                    $builder->where($builder->qualifyColumn('farm_id'), $activeFarmId);
+                }
+
                 return;
             }
 
             if ($user->farm_id) {
                 $builder->where($builder->qualifyColumn('farm_id'), $user->farm_id);
             } else {
-                // Utilizador sem farm_id e sem role admin não vê registos isolados
                 $builder->whereRaw('1 = 0');
             }
         });
 
         static::creating(function (Model $model): void {
-            if (empty($model->farm_id) && auth()->check() && auth()->user()->farm_id) {
-                $model->farm_id = auth()->user()->farm_id;
+            if (! empty($model->farm_id) || ! auth()->check()) {
+                return;
+            }
+
+            $user = auth()->user();
+
+            if (method_exists($user, 'hasRole') && $user->hasRole('admin')) {
+                if ($activeFarmId = session('active_farm_id')) {
+                    $model->farm_id = $activeFarmId;
+                }
+
+                return;
+            }
+
+            if ($user->farm_id) {
+                $model->farm_id = $user->farm_id;
             }
         });
     }

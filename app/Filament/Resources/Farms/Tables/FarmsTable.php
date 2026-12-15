@@ -15,6 +15,10 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use App\Models\Farm;
+use Filament\Actions\Action;
+use Filament\Notifications\Notification;
+use Filament\Support\Icons\Heroicon;
 
 class FarmsTable
 {
@@ -134,6 +138,43 @@ class FarmsTable
                     ->label('Registos Eliminados'),
             ])
             ->recordActions([
+
+                Action::make('useFarm')
+                    ->label('Usar exploração')
+                    ->icon(Heroicon::OutlinedArrowRightOnRectangle)
+                    ->color('success')
+                    ->visible(fn(Farm $record): bool => (auth()->user()?->hasRole('admin') ?? false)
+                        && (int) session('active_farm_id') !== (int) $record->id)
+                    ->requiresConfirmation()
+                    ->modalHeading('Entrar na exploração')
+                    ->modalDescription(fn(Farm $record): string => "Desejas trabalhar agora no contexto da exploração \"{$record->name}\"?")
+                    ->modalSubmitActionLabel('Usar exploração')
+                    ->action(function (Farm $record): void {
+                        session(['active_farm_id' => $record->id]);
+
+                        Notification::make()
+                            ->title('Exploração ativa alterada')
+                            ->body("Estás agora a trabalhar na exploração: {$record->name}.")
+                            ->success()
+                            ->send();
+                    }),
+
+                Action::make('leaveFarm')
+                    ->label('Sair da exploração')
+                    ->icon(Heroicon::OutlinedArrowLeftOnRectangle)
+                    ->color('warning')
+                    ->visible(fn(Farm $record): bool => (auth()->user()?->hasRole('admin') ?? false)
+                        && (int) session('active_farm_id') === (int) $record->id)
+                    ->action(function (): void {
+                        session()->forget('active_farm_id');
+
+                        Notification::make()
+                            ->title('Contexto global restaurado')
+                            ->body('Saíste do contexto da exploração.')
+                            ->info()
+                            ->send();
+                    }),
+
                 ViewAction::make()->label('Ver'),
                 EditAction::make()->label('Editar'),
                 DeleteAction::make()->label('Eliminar'),
