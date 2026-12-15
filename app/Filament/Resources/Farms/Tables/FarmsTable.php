@@ -144,13 +144,15 @@ class FarmsTable
                     ->icon(Heroicon::OutlinedArrowRightOnRectangle)
                     ->color('success')
                     ->visible(fn(Farm $record): bool => (auth()->user()?->hasRole('admin') ?? false)
-                        && (int) session('active_farm_id') !== (int) $record->id)
+                        && (int) auth()->user()?->farm_id !== (int) $record->id)
                     ->requiresConfirmation()
                     ->modalHeading('Entrar na exploração')
                     ->modalDescription(fn(Farm $record): string => "Desejas trabalhar agora no contexto da exploração \"{$record->name}\"?")
                     ->modalSubmitActionLabel('Usar exploração')
                     ->action(function (Farm $record): void {
-                        session(['active_farm_id' => $record->id]);
+                        $user = auth()->user();
+                        $user->farm_id = $record->id;
+                        $user->save();
 
                         Notification::make()
                             ->title('Exploração ativa alterada')
@@ -164,9 +166,11 @@ class FarmsTable
                     ->icon(Heroicon::OutlinedArrowLeftOnRectangle)
                     ->color('warning')
                     ->visible(fn(Farm $record): bool => (auth()->user()?->hasRole('admin') ?? false)
-                        && (int) session('active_farm_id') === (int) $record->id)
+                        && (int) auth()->user()?->farm_id === (int) $record->id)
                     ->action(function (): void {
-                        session()->forget('active_farm_id');
+                        $user = auth()->user();
+                        $user->farm_id = null;
+                        $user->save();
 
                         Notification::make()
                             ->title('Contexto global restaurado')
