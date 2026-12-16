@@ -49,11 +49,7 @@ class FeedingRecordsTable
                     ->label('Horário')
                     ->placeholder('—')
                     ->toggleable(),
-                TextColumn::make('farm.name')
-                    ->label('Exploração')
-                    ->searchable()
-                    ->sortable()
-                    ->toggleable(),
+                    
                 TextColumn::make('creator.name')
                     ->label('Registado por')
                     ->placeholder('—')

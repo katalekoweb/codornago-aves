@@ -52,11 +52,6 @@ class FeedingSchedulesTable
                         default => $state ?? '—',
                     })
                     ->sortable(),
-                TextColumn::make('farm.name')
-                    ->label('Exploração')
-                    ->searchable()
-                    ->sortable()
-                    ->toggleable(),
                 TextColumn::make('starts_on')
                     ->label('Início')
                     ->date('d/m/Y')

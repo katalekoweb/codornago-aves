@@ -20,10 +20,6 @@ class FeedStocksTable
     {
         return $table
             ->columns([
-                TextColumn::make('farm.name')
-                    ->label('Exploração')
-                    ->searchable()
-                    ->sortable(),
                 TextColumn::make('feed.name')
                     ->label('Ração')
                     ->searchable()
