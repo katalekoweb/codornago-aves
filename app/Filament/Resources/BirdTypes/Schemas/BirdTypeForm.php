@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\BirdTypes\Schemas;
 
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -30,6 +31,13 @@ class BirdTypeForm
                             ->label('Nome Científico')
                             ->placeholder('Ex: Coturnix japonica / Gallus gallus domesticus')
                             ->maxLength(150),
+
+                        FileUpload::make('image')
+                            ->label('Imagem')
+                            ->image()
+                            ->directory('bird-types')
+                            ->imageEditor()
+                            ->nullable(),
 
                         Toggle::make('is_active')
                             ->label('Ativo')

@@ -8,6 +8,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
@@ -19,6 +20,11 @@ class BirdTypesTable
         return $table
             ->defaultSort('name', 'asc')
             ->columns([
+                ImageColumn::make('image')
+                    ->label('Imagem')
+                    ->circular()
+                    ->defaultImageUrl(asset('images/default-bird.jpg')),
+
                 TextColumn::make('name')
                     ->label('Nome')
                     ->searchable()
@@ -64,21 +70,21 @@ class BirdTypesTable
             ->recordActions([
                 ViewAction::make()
                     ->label('Ver')
-                    ->visible(fn (): bool => auth()->user()?->can('tipos_aves:visualizar') ?? false),
+                    ->visible(fn(): bool => auth()->user()?->can('tipos_aves:visualizar') ?? false),
 
                 EditAction::make()
                     ->label('Editar')
-                    ->visible(fn (): bool => auth()->user()?->can('tipos_aves:editar') ?? false),
+                    ->visible(fn(): bool => auth()->user()?->can('tipos_aves:editar') ?? false),
 
                 DeleteAction::make()
                     ->label('Eliminar')
-                    ->visible(fn (): bool => auth()->user()?->can('tipos_aves:eliminar') ?? false),
+                    ->visible(fn(): bool => auth()->user()?->can('tipos_aves:eliminar') ?? false),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
                         ->label('Eliminar selecionados')
-                        ->visible(fn (): bool => auth()->user()?->can('tipos_aves:eliminar') ?? false),
+                        ->visible(fn(): bool => auth()->user()?->can('tipos_aves:eliminar') ?? false),
                 ]),
             ]);
     }
