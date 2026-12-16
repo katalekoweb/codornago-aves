@@ -45,6 +45,7 @@ class AdminPanelProvider extends PanelProvider
             ->passwordReset()
             ->brandName(config('app.name'))
             ->brandLogo(fn(): View => view('filament.brand'))
+            ->brandLogoHeight('auto')
             ->colors([
                 'primary' => Color::Orange,
                 'gray' => Color::Stone,

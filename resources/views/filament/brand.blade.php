@@ -1,17 +1,31 @@
 @php
     $user = auth()->user();
-    $farmName = $user?->currentFarm?->name
-        ?? $user?->farm?->name
-        ?? filament()->getTenant()?->name;
+    $farm = null;
+
+    if ($user) {
+        $farm = $user->currentFarm
+            ?? $user->farm
+            ?? $user->farms?->first();
+    }
+
+    if (! $farm && session()->has('farm_id')) {
+        $farm = \App\Models\Farm::find(session('farm_id'));
+    }
+
+    if (! $farm && function_exists('filament')) {
+        $farm = filament()->getTenant();
+    }
+
+    $farmName = $farm?->name;
 @endphp
 
-<div style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; line-height: 1.2;">
-    <span class="text-md font-bold tracking-tight text-gray-950 dark:text-white" style="display: block;">
+<div style="display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; line-height: 1.25; overflow: visible;">
+    <span style="display: block; font-size: 15px; font-weight: 700; color: inherit; white-space: nowrap;">
         {{ config('app.name') }}
     </span>
 
     @if (filled($farmName))
-        <span class="text-xs font-medium text-gray-500 dark:text-gray-400 truncate max-w-[200px]" style="display: block; margin-top: 2px;">
+        <span style="display: block; font-size: 12px; font-weight: 500; color: #d97706; margin-top: 2px; white-space: nowrap;">
             {{ $farmName }}
         </span>
     @endif
