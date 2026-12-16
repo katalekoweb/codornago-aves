@@ -137,7 +137,7 @@ FilamentChatPlugin::make()
 
         // Demais utilizadores veem apenas os da mesma exploração (farm_id)
         return $query->where('farm_id', $authUser->farm_id);
-    })
+    }) 
     // How a person is called. Default: users.name_attribute, then Filament's HasName, then `name`.
     ->userName(fn (User $user): string => trim("{$user->first_name} {$user->last_name}"))
     // A person's avatar URL; null — initials. Default: Filament's avatar provider
