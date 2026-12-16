@@ -8,4 +8,9 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateFeedType extends CreateRecord
 {
     protected static string $resource = FeedTypeResource::class;
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }
