@@ -11,9 +11,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Flock extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
     use BelongsToFarm;
-    
+
     protected $fillable = ['farm_id', 'bird_type_id', 'code', 'name', 'production_purpose', 'sex', 'arrival_date', 'birth_date', 'initial_quantity', 'current_quantity', 'unit_purchase_price', 'expected_sale_date', 'status', 'notes', 'created_by'];
     protected function casts(): array { return ['arrival_date' => 'date', 'birth_date' => 'date', 'expected_sale_date' => 'date', 'initial_quantity' => 'integer', 'current_quantity' => 'integer', 'unit_purchase_price' => 'decimal:2']; }
     public function farm(): BelongsTo { return $this->belongsTo(Farm::class); }

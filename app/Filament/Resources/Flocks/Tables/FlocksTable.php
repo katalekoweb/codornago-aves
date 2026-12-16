@@ -164,8 +164,6 @@ class FlocksTable
                     ->searchable()
                     ->preload(),
 
-                TrashedFilter::make()
-                    ->label('Registos Eliminados'),
             ])
             ->recordActions([
                 ViewAction::make()
