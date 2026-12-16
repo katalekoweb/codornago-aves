@@ -5,6 +5,8 @@ namespace App\Providers\Filament;
 use App\Filament\Widgets\BirdsByTypeChart;
 use App\Filament\Widgets\BirdsByTypeStatsOverview;
 use App\Filament\Widgets\BirdStatsOverview;
+use App\Filament\Widgets\DailyFeedConsumptionChartWidget;
+use App\Filament\Widgets\FeedingOverviewStatsWidget;
 use App\Filament\Widgets\TotalBirdsLast12MonthsChart;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -57,7 +59,9 @@ class AdminPanelProvider extends PanelProvider
                 BirdStatsOverview::class,
                 BirdsByTypeStatsOverview::class,
                 BirdsByTypeChart::class,
-                TotalBirdsLast12MonthsChart::class
+                TotalBirdsLast12MonthsChart::class,
+                FeedingOverviewStatsWidget::class,
+                DailyFeedConsumptionChartWidget::class
             ])
             ->middleware([
                 DisableBladeIconComponents::class,
@@ -106,6 +110,7 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('Produção e Vendas'),
 
                 NavigationGroup::make('Administração'),
-            ]);
+            ])->databaseNotifications()
+            ->databaseNotificationsPolling('30s');
     }
 }
