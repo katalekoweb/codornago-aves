@@ -32,6 +32,11 @@ class EggProductionRecordResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'id';
 
+    public static function getNavigationSort(): ?int
+    {
+        return 1;
+    }
+
     public static function canAccess(): bool
     {
         return auth()->user()?->can('producao_ovos:listar') ?? false;

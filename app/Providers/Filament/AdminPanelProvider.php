@@ -64,7 +64,9 @@ class AdminPanelProvider extends PanelProvider
                 BirdsByTypeChart::class,
                 TotalBirdsLast12MonthsChart::class,
                 FeedingOverviewStatsWidget::class,
-                DailyFeedConsumptionChartWidget::class
+                DailyFeedConsumptionChartWidget::class,
+                \App\Filament\Widgets\EggsOverviewWidget::class,
+                \App\Filament\Widgets\EggsMonthlyEvolutionChart::class,
             ])
             ->middleware([
                 DisableBladeIconComponents::class,
@@ -105,13 +107,9 @@ class AdminPanelProvider extends PanelProvider
                 ]))
             ->navigationGroups([
                 NavigationGroup::make('Aves e Lotes'),
-
                 NavigationGroup::make('Ração e Alimentação'),
-
                 NavigationGroup::make('Agenda e Saúde'),
-
                 NavigationGroup::make('Produção e Vendas'),
-
                 NavigationGroup::make('Administração'),
             ])->databaseNotifications()
             ->databaseNotificationsPolling('30s')

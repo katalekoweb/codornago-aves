@@ -24,12 +24,6 @@ class EggProductionRecordForm
                 Section::make('Identificação e Data')
                     ->columns(3)
                     ->schema([
-                        Select::make('farm_id')
-                            ->label('Exploração')
-                            ->relationship('farm', 'name')
-                            ->searchable()
-                            ->preload()
-                            ->required(),
 
                         Select::make('flock_id')
                             ->label('Lote')
