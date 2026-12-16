@@ -106,11 +106,28 @@ class AdminPanelProvider extends PanelProvider
                     'buttonBorder' => '#ABADB0',
                 ]))
             ->navigationGroups([
-                NavigationGroup::make('Aves e Lotes'),
-                NavigationGroup::make('Ração e Alimentação'),
-                NavigationGroup::make('Agenda e Saúde'),
-                NavigationGroup::make('Produção e Vendas'),
-                NavigationGroup::make('Administração'),
+                NavigationGroup::make()
+                    ->label('Aves e Lotes'),
+
+                NavigationGroup::make()
+                    ->label('Ovos, Vendas e Financeiro'),
+
+                NavigationGroup::make()
+                    ->label('Ração e Alimentação'),
+
+                NavigationGroup::make()
+                    ->label('Vacinas'),
+
+                NavigationGroup::make()
+                    ->label('Câmaras e Inteligência Artificial')
+                    ->collapsed(),
+
+                NavigationGroup::make()
+                    ->label('Relatórios'),
+
+                NavigationGroup::make()
+                    ->label('Administração')
+                    ->collapsed(),
             ])->databaseNotifications()
             ->databaseNotificationsPolling('30s')
             ->plugin(
