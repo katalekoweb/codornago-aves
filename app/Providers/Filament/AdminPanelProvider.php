@@ -46,7 +46,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName(config('app.name'))
             ->brandLogo(fn(): View => view('filament.brand'))
             ->colors([
-                'primary' => Color::Cyan,
+                'primary' => Color::Orange,
                 'gray' => Color::Stone,
                 'success' => Color::Green,
                 'warning' => Color::Yellow,
