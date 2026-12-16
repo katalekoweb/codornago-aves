@@ -30,6 +30,7 @@ use Khwr\FilamentQt5Theme\FilamentQt5ThemePlugin;
 use Filament\Navigation\NavigationGroup;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Contracts\View\View;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -42,6 +43,8 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
             ->passwordReset()
+            ->brandName(config('app.name'))
+            ->brandLogo(fn(): View => view('filament.brand'))
             ->colors([
                 'primary' => Color::Cyan,
                 'gray' => Color::Stone,
