@@ -8,6 +8,8 @@ use App\Filament\Widgets\BirdStatsOverview;
 use App\Filament\Widgets\DailyFeedConsumptionChartWidget;
 use App\Filament\Widgets\FeedingOverviewStatsWidget;
 use App\Filament\Widgets\TotalBirdsLast12MonthsChart;
+use App\Models\User;
+use Asignua\FilamentChat\FilamentChatPlugin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -27,6 +29,7 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Khwr\FilamentQt5Theme\FilamentQt5ThemePlugin;
 use Filament\Navigation\NavigationGroup;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Database\Eloquent\Builder;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -111,6 +114,34 @@ class AdminPanelProvider extends PanelProvider
 
                 NavigationGroup::make('Administração'),
             ])->databaseNotifications()
-            ->databaseNotificationsPolling('30s');
+            ->databaseNotificationsPolling('30s')
+            ->plugin(
+
+FilamentChatPlugin::make()
+    // Who can be written to and added to groups. Default: everybody in the users table.
+    ->users(function (Builder $query): Builder {
+        $authUser = auth()->user();
+
+        $query
+            ->where('is_active', true)
+            ->whereHas('roles');
+
+        if (! $authUser) {
+            return $query->whereRaw('1 = 0');
+        }
+
+        // Admin vê todos os utilizadores ativos
+        if ($authUser->hasRole('admin')) {
+            return $query;
+        }
+
+        // Demais utilizadores veem apenas os da mesma exploração (farm_id)
+        return $query->where('farm_id', $authUser->farm_id);
+    })
+    // How a person is called. Default: users.name_attribute, then Filament's HasName, then `name`.
+    ->userName(fn (User $user): string => trim("{$user->first_name} {$user->last_name}"))
+    // A person's avatar URL; null — initials. Default: Filament's avatar provider
+    // (HasAvatar::getFilamentAvatarUrl(), the `avatar_url` attribute, then the panel's default provider).
+    ->avatarUsing(fn (User $user): ?string => $user->profile_photo_url));
     }
 }
