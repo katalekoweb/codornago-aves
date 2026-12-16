@@ -2,6 +2,10 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Widgets\BirdsByTypeChart;
+use App\Filament\Widgets\BirdsByTypeStatsOverview;
+use App\Filament\Widgets\BirdStatsOverview;
+use App\Filament\Widgets\TotalBirdsLast12MonthsChart;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -46,10 +50,14 @@ class AdminPanelProvider extends PanelProvider
             ->pages([
                 Dashboard::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
+            // ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
+                // AccountWidget::class,
+                // FilamentInfoWidget::class,
+                BirdStatsOverview::class,
+                BirdsByTypeStatsOverview::class,
+                BirdsByTypeChart::class,
+                TotalBirdsLast12MonthsChart::class
             ])
             ->middleware([
                 DisableBladeIconComponents::class,
