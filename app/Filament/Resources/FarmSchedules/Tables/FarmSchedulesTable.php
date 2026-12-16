@@ -27,25 +27,26 @@ class FarmSchedulesTable
                 TextColumn::make('category')
                     ->label('Categoria')
                     ->badge()
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
-                        'feeding' => 'Alimentação',
-                        'vaccination' => 'Vacinação',
-                        'management' => 'Maneio',
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
+                        'cleaning' => 'Limpeza',
+                        'egg_collection' => 'Recolha de ovos',
                         'maintenance' => 'Manutenção',
+                        'purchase' => 'Compra',
                         default => 'Outro',
                     })
                     ->sortable(),
 
+
                 TextColumn::make('status')
                     ->label('Estado')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn(string $state): string => match ($state) {
                         'completed' => 'success',
                         'in_progress' => 'info',
                         'cancelled' => 'danger',
                         default => 'warning',
                     })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
                         'pending' => 'Pendente',
                         'in_progress' => 'Em curso',
                         'completed' => 'Concluído',
@@ -82,10 +83,10 @@ class FarmSchedulesTable
                 SelectFilter::make('category')
                     ->label('Categoria')
                     ->options([
-                        'feeding' => 'Alimentação',
-                        'vaccination' => 'Vacinação',
-                        'management' => 'Maneio',
+                        'cleaning' => 'Limpeza',
+                        'egg_collection' => 'Recolha de ovos',
                         'maintenance' => 'Manutenção',
+                        'purchase' => 'Compra',
                         'other' => 'Outro',
                     ]),
 
@@ -109,9 +110,9 @@ class FarmSchedulesTable
                     ->label('Concluir')
                     ->icon('heroicon-o-check-circle')
                     ->color('success')
-                    ->visible(fn ($record): bool => $record->status !== 'completed'
+                    ->visible(fn($record): bool => $record->status !== 'completed'
                         && (auth()->user()?->can('agenda:editar') ?? false))
-                    ->action(fn ($record) => $record->update(['status' => 'completed'])),
+                    ->action(fn($record) => $record->update(['status' => 'completed'])),
 
                 ViewAction::make(),
                 EditAction::make(),
